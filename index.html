@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>V N Sawmill & Wood Industries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('https://www.transparenttextures.com/patterns/noise.png');
+  opacity: 0.04;
+  pointer-events: none;
+}
+    :root {
+      --brown-dark: #2c1a0e;
+      --brown-mid: #5c3317;
+      --brown-accent: #a0522d;
+      --gold: #c9922a;
+      --gold-light: #e8b86d;
+      --cream: #fdf6ec;
+      --cream-dark: #f0e0c4;
+      --text-dark: #1a0f07;
+      --text-mid: #4a3020;
+      --text-light: #9a7a60;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--brown-dark);
+      color: var(--cream-dark);
+      padding: 8px 5%;
+      display: flex;
+      justify-content: flex-end;
+      gap: 30px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+    .topbar a { color: var(--gold-light); text-decoration: none; }
+    .topbar span { opacity: 0.6; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(44,26,14,0.08);
+      border-bottom: 3px solid var(--gold);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--brown-dark);
+      line-height: 1.1;
+    }
+    .logo span { color: var(--gold); display: block; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; font-family: 'Jost', sans-serif; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--brown-dark); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a {transition: all 0.3s ease;}
+    .nav-links a:hover {letter-spacing: 0.12em;}
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: var(--brown-dark); display: block; transition: 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      background:
+        linear-gradient(135deg, rgba(44,26,14,0.82) 0%, rgba(92,51,23,0.6) 60%, rgba(160,82,45,0.3) 100%),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 8%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+    .hero-content { max-width: 680px; animation: fadeUp 1s ease both; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      margin-bottom: 24px;
+      border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 38px;
+      max-width: 520px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      padding: 14px 34px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      padding: 14px 34px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: background 0.3s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .btn-primary {
+       letter-spacing: 0.12em;
+       box-shadow: 0 6px 20px rgba(201,146,42,0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 30px rgba(201,146,42,0.4);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--brown-dark);
+      padding: 48px 8%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 30px 20px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item {position: relative;}
+
+    .stat-item::after {
+     content: '';
+     position: absolute;
+     bottom: 10px;
+     left: 50%;
+     width: 20px;
+     height: 2px;
+     background: var(--gold);
+     transform: translateX(-50%);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-num sup { font-size: 1.2rem; }
+    .stat-label { color: rgba(255,255,255,0.6); font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 8px; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 90px 8%; }
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-title em { color: var(--gold); font-style: normal; }
+    .section-desc {
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: var(--gold);
+      margin: 18px 0 28px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img {
+      position: relative;
+    }
+    .about-img img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 24px 28px;
+      text-align: center;
+      border-radius: 4px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+    .about-img-badge strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      display: block;
+      line-height: 1;
+    }
+    .about-img-badge span { font-size: 0.75rem; letter-spacing: 0.1em; opacity: 0.9; }
+    .about-points { margin-top: 28px; }
+    .about-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .about-point-icon {
+      width: 36px; height: 36px;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .about-point-text strong { display: block; color: var(--brown-dark); font-size: 0.95rem; margin-bottom: 2px; }
+    .about-point-text span { color: var(--text-light); font-size: 0.88rem; line-height: 1.5; }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--cream); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(44,26,14,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(44,26,14,0.14); }
+    .product-card img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-card-body { padding: 24px; }
+    .product-card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+    .product-card-body p { color: var(--text-light); font-size: 0.88rem; line-height: 1.7; }
+    .product-tag {
+      display: inline-block;
+      background: var(--cream);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    /* ── WHY CHOOSE ── */
+    .why { background: var(--brown-dark); color: var(--white); }
+    .why .section-title { color: var(--white); }
+    .why .section-desc { color: rgba(255,255,255,0.6); }
+    .why .divider { background: var(--gold); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 50px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,146,42,0.2);
+      border-radius: 6px;
+      padding: 32px 28px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .why-card:hover {
+      background: rgba(201,146,42,0.08);
+      border-color: var(--gold);
+    }
+    .why-icon { font-size: 2rem; margin-bottom: 16px; }
+    .why-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .why-card p { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 14px;
+      margin-top: 50px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44,26,14,0);
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(44,26,14,0.35); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--cream); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 34px 28px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(44,26,14,0.05);
+      border-top: 4px solid var(--gold);
+    }
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--cream-dark);
+      line-height: 0.5;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .testimonial-card p {
+      color: var(--text-mid);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .testimonial-author strong { display: block; color: var(--brown-dark); font-size: 0.95rem; }
+    .testimonial-author span { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info-item {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+    .contact-info-icon {
+      width: 48px; height: 48px;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-info-text strong { display: block; color: var(--brown-dark); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-info-text span { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; }
+    .contact-info-text a { color: var(--text-light); text-decoration: none; }
+    .contact-info-text a:hover { color: var(--gold); }
+
+    .contact-form-group { margin-bottom: 20px; }
+    .contact-form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+    .contact-form-group input,
+    .contact-form-group textarea,
+    .contact-form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 4px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--cream);
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    .contact-form-group input:focus,
+    .contact-form-group textarea:focus,
+    .contact-form-group select:focus { border-color: var(--gold); background: var(--white); }
+    .contact-form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark);
+      color: rgba(255,255,255,0.65);
+      padding: 60px 8% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 30px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--gold); display: block; font-size: 0.7rem; font-family: 'Jost', sans-serif; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; }
+    .footer-desc { font-size: 0.88rem; line-height: 1.8; margin-bottom: 20px; }
+    .footer-col h4 {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .footer-bottom a { color: var(--gold-light); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-img-badge { right: 0; bottom: -16px; }
+      .products-grid, .why-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 60px 5%; }
+      .hero { padding: 0 5%; min-height: 80vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>📞 <a href="tel:+919999999999">+91-9400042734</a></span>
+  <span>✉️ <a href="mailto:info@youremail.com">dileepvg@email.com</a></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    V N Sawmill
+    <span>& Wood Industries</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">Kerala's Trusted Sawmill</span>
+    <h1>Crafting <em>Quality Wood</em> for Generations</h1>
+    <p>V N Sawmill & Wood Industries is your trusted source for premium teak, timber, and hardwood products. Built on decades of craftsmanship and a passion for quality.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Our Products</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">48<sup>+</sup></div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">500<sup>+</sup></div>
+    <div class="stat-label">Products Available</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20<sup>+</sup></div>
+    <div class="stat-label">Skilled Employees</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10k<sup>+</sup></div>
+    <div class="stat-label">Satisfied Customers</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=80" alt="Sawmill Operations"/>
+      <div class="about-img-badge">
+        <strong>48</strong>
+        <span>Years of Trust</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">Your Trusted Partner in <em>Wood</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">V N Sawmill & Wood Industries has been delivering premium wood products to customers across Kerala. We specialize in teak wood, mahogany, timber logs, and custom woodworking solutions — built on a foundation of quality, trust, and craftsmanship.</p>
+      <div class="about-points">
+        <div class="about-point">
+          <div class="about-point-icon">✦</div>
+          <div class="about-point-text">
+            <strong>Wide Range of Products</strong>
+            <span>From teak planks to timber logs, we stock a comprehensive selection for every need.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="about-point-icon">✦</div>
+          <div class="about-point-text">
+            <strong>Committed to Quality</strong>
+            <span>Every piece is inspected to ensure the highest standards of wood quality.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="about-point-icon">✦</div>
+          <div class="about-point-text">
+            <strong>Sustainable Practices</strong>
+            <span>We source responsibly, ensuring a greener future for generations to come.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-title">Our <em>Products</em></h2>
+  <div class="divider"></div>
+  <p class="section-desc">We offer a wide range of premium wood products to suit every construction, interior, and furniture need.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1542621334-a254cf47733d?w=600&q=80" alt="Teak Wood"/>
+      <div class="product-card-body">
+        <span class="product-tag">Premium</span>
+        <h3>Teak Wood</h3>
+        <p>High-grade teak planks and logs, ideal for furniture, flooring, and construction projects.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Timber Logs"/>
+      <div class="product-card-body">
+        <span class="product-tag">Wholesale</span>
+        <h3>Timber Logs</h3>
+        <p>Sturdy and durable timber logs available in various sizes for construction and structural use.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?w=600&q=80" alt="Mahogany Lumber"/>
+      <div class="product-card-body">
+        <span class="product-tag">Specialty</span>
+        <h3>Mahogany Lumber</h3>
+        <p>Beautiful, rich-toned mahogany lumber perfect for fine furniture and premium woodworking.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1567016526105-22da7c13161a?w=600&q=80" alt="Plywood"/>
+      <div class="product-card-body">
+        <span class="product-tag">Construction</span>
+        <h3>Plywood & Panels</h3>
+        <p>High-quality plywood panels in multiple grades for construction, interior, and furniture use.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Doors Windows"/>
+      <div class="product-card-body">
+        <span class="product-tag">Finished Goods</span>
+        <h3>Doors & Windows</h3>
+        <p>Solid wood doors and window frames crafted with precision for lasting beauty and strength.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80" alt="Custom Work"/>
+      <div class="product-card-body">
+        <span class="product-tag">Custom</span>
+        <h3>Custom Woodworking</h3>
+        <p>Tailored woodworking services to meet your specific requirements — from design to delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why">
+  <div class="section-tag">Why V N Sawmill</div>
+  <h2 class="section-title" style="color:var(--white)">Why Choose <em>Us</em></h2>
+  <div class="divider"></div>
+  <p class="section-desc" style="color:rgba(255,255,255,0.6)">We combine traditional craftsmanship with modern techniques to deliver wood products you can trust.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🪵</div>
+      <h3>Premium Quality</h3>
+      <p>Every piece of wood is hand-selected and quality-checked before reaching our customers.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">👷</div>
+      <h3>Skilled Workers</h3>
+      <p>Our team of experienced craftsmen brings decades of knowledge to every order.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h3>Value for Money</h3>
+      <p>Competitive pricing without compromising on quality — the best deal in Kerala.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>Sustainable Sourcing</h3>
+      <p>We source wood responsibly from certified forests to protect the environment.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚙️</div>
+      <h3>Modern Machinery</h3>
+      <p>We use state-of-the-art equipment for precise, efficient, and consistent output.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h3>Excellent Support</h3>
+      <p>Our dedicated team is always ready to assist you in finding the right wood products.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+ 
+  <div class="section-tag">Visual Journey</div>
+  <h2 class="section-title">Our <em>Gallery</em></h2>
+  <div class="divider"></div>
+
+  <div class="gallery-grid">
+    
+    <div class="gallery-item">
+      <img src="images/photo.jpg" alt="Wood">
+      <div class="gallery-overlay"></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/timber.webp" alt="Timber">
+      <div class="gallery-overlay"></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/timberrss.jpg" alt="Logs">
+      <div class="gallery-overlay"></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/door.webp" alt="Door">
+      <div class="gallery-overlay"></div>
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag">What Clients Say</div>
+  <h2 class="section-title">Customer <em>Reviews</em></h2>
+  <div class="divider"></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>V N Sawmill has a wide selection of quality wood products. I always find exactly what I need and the staff is incredibly helpful.</p>
+      <div class="testimonial-author">
+        <strong>Sudheesh Kumar</strong>
+        <span>Interior Designer</span>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>I have been a customer for many years and I am always impressed with the quality. Their teak wood is simply the best in the region.</p>
+      <div class="testimonial-author">
+        <strong>Anitha Nair</strong>
+        <span>Architect</span>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>Knowledgeable staff who understand exactly what I need for my projects. Reliable delivery and consistent quality every time.</p>
+      <div class="testimonial-author">
+        <strong>Thomas George</strong>
+        <span>Civil Contractor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Contact <em>Us</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc" style="margin-bottom:40px;">Have questions about our products or need a custom quote? Reach out — we're happy to help.</p>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📍</div>
+        <div class="contact-info-text">
+          <strong>Address</strong>
+          <span>Manjakadambu - Iravon P.O Konni <br/> Kerala - 689691 </span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📞</div>
+        <div class="contact-info-text">
+          <strong>Phone</strong>
+          <span><a href="tel:+919999999999">+91-9400042734</a><br/></span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">✉️</div>
+        <div class="contact-info-text">
+          <strong>Email</strong>
+          <span><a href="mailto:info@youremail.com">dileepvg@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form-group">
+        <label>Your name</label>
+        <input type="text" placeholder="e.g. John Mathew"/>
+      </div>
+      <div class="contact-form-group">
+        <label>Phone number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+      </div>
+      <div class="contact-form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="info@gmail.com"/>
+      </div>
+      <div class="contact-form-group">
+        <label>Product Interest</label>
+        <select>
+          <option>Teak Wood</option>
+          <option>Timber Logs</option>
+          <option>Mahogany Lumber</option>
+          <option>Plywood & Panels</option>
+          <option>Doors & Windows</option>
+          <option>Custom Woodworking</option>
+        </select>
+      </div>
+      <div class="contact-form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your requirements..."></textarea>
+      </div>
+      <button class="btn-primary" style="border:none;cursor:pointer;width:100%;font-family:'Jost',sans-serif;" onclick="alert('Thank you! We will contact you soon.')">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">V N Sawmill <span>& Wood Industries</span></div>
+      <p class="footer-desc">Your trusted source for premium wood products in Kerala. Quality craftsmanship, sustainable sourcing, and dedicated service since our founding.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919999999999">+91-9400042734</a></li>
+        <li><a href="mailto:info@youremail.com">dileepvg@gmail.com</a></li>
+        <li><a href="#">Manjakadambu - Iravon P.O Konni</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span> V N Sawmill & Wood Industries.</span>
+    <span>Designed with ♥ in Kerala</span>
+  </div>
+</footer>
+
+<script>
+  // Simple mobile menu toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '70px';
+    navLinks.style.right = '5%';
+    navLinks.style.background = '#fff';
+    navLinks.style.padding = '20px';
+    navLinks.style.boxShadow = '0 8px 30px rgba(0,0,0,0.1)';
+    navLinks.style.borderRadius = '6px';
+    navLinks.style.zIndex = '200';
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .why-card, .testimonial-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
